@@ -197,6 +197,28 @@ Model Summary: 283 layers, 7276605 parameters, 7276605 gradients
 
 | Params | Modules (Layers) | Time on Google Colab(Server)<br> (with GPU Enabled) | Time on Google Colab(Server)<br> (with GPU Disabled) | Time on Raspberry Pi 4 |
 | :---: | :---------: | :-------: | :-----------: | :----------------: |
-| 3520 | | | | |
-| 3520 | | | | |
-| 3520 | | | | |
+| 3520 | models.common.Focus | 11.90 | 13.14 | 180.91 |
+| 18560 | models.common.Conv  | 8.65 | 8.78 | 153.11 |
+| 18816 | models.common.C3 | 15.68 | 16.85| 321.00 |
+| 73984 | models.common.Conv  | 6.20 | 7.07 | 92.07 |
+| 156928 | models.common.C3  | 20.03 | 22.18 | 495.51 |
+| 295424 | models.common.Conv | 5.97 | 6.25 | 74.00 |
+| 625152 | models.common.C3 | 17.69 | 18.94 | 403.86 |
+| 1180672 | models.common.Conv | 8.36 | 8.16 | 64.33 |
+| 656896 | models.common.SPP | 15.80 | 16.75 | 162.37 |
+| 1182720 | models.common.C3 | 10.73 | 11.16 | 183.09 |
+| 131584 | models.common.Conv | 1.35 | 2.13 | 37.09 |
+| 0 | torch.nn.modules.upsampling.Upsample | 0.70 | 0.69 | 5.72 |
+| 0 | models.common.Concat | 0.16 | 0.17 | 9.12 |
+| 361984 | models.common.C3 | 11.79 | 10.76 | 218.21 |
+| 33024 | models.common.Conv | 1.22 | 1.23 | 28.29 |
+| 0 | torch.nn.modules.upsampling.Upsample | 1.33 | 1.24 | 6.74 |
+| 0 | models.common.Concat | 0.29 | 0.33 | 12.23 |
+| 90880 | models.common.C3 | 11.75| 12.38 | 228.79 |
+| 147712 | models.common.Conv | 3.47 | 3.37 | 50.36 |
+| 0 | models.common.Concat | 0.10| 0.11 | 5.35 |
+| 296448 | models.common.C3 | 8.68 | 10.32 | 209.92 |
+| 590336 | models.common.Conv | 3.87 | 4.52 | 43.30 |
+| 0 | models.common.Concat | 0.04 | 0.02 | 0.35 |
+| 1182720 | models.common.C3 | 10.87 | 11.17 | 248.59 |
+| 229245| Detect | 5.37 | 5.72 | 57.34 |
