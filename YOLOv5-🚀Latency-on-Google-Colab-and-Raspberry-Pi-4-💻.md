@@ -192,3 +192,11 @@ Model Summary: 283 layers, 7276605 parameters, 7276605 gradients
 3291.7ms total
 
 ```
+
+### Comparison of Latency between YOLOv5 running on the server and the Raspberry Pi 4
+
+| Params | Modules (Layers) | Time on Google Colab(Server)<br> (with GPU Enabled) | Time on Google Colab(Server)<br> (with GPU Disabled) | Time on Raspberry Pi 4 |
+| :---: | :---------: | :-------: | :-----------: | :----------------: |
+| 3520 | | | | |
+| 3520 | | | | |
+| 3520 | | | | |
