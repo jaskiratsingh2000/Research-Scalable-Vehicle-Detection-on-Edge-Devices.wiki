@@ -1,13 +1,20 @@
+### Table of Contents
+
+* [What is Latency in YOLO?](#what-is-latency-in-yolo?)
+* [Performance Evaluation on Google Colab](#performance-evaluation-on-google-colab)
+  * [With GPU Enabled](#with-gpu-enabled)
+  * [With GPU disabled](#with-gpu-disabled)
+* [Performance Evaluation on Raspberry Pi 4](#performance-evaluation-on-raspberry-pi-4)
+* [Comparison of Latency between YOLOv5 running on the server and the Raspberry Pi 4](#comparison-of-latency-between-yolov5-running-on-the-server-and-the-raspberry-pi-4)
+* [Model Summary Computation](#model-summary-computation)
+
 ### What is Latency in YOLO?
-Latency is a measure of delayness. In a YOLO network, latency measures the time that is taken by each layer in the YOLO network to transmit some data from one layer to the adjacent layer and to reach its destination across the network.  It is usually measured as a round trip delay - the time taken for information to get to its destination and back again.
+Latency is a measure of delays. In a YOLO network, latency measures the time that is taken by each layer in the YOLO network to transmit some data from one layer to the adjacent layer and to reach its destination across the network.  It is usually measured as a round trip delay - the time taken for information to get to its destination and back again.
 
-### Performance Evaluation on Google Colab
-
-#### With GPU Enabled
+### Model Summary Computation
 
 ```
-YOLOv5 :rocket: v5.0-44-g5afe783 torch 1.8.1+cu101 CPU
-                 from  n    params  module                                  arguments                     
+                from  n    params  module                                  arguments                     
   0                -1  1      3520  models.common.Focus                     [3, 32, 3]                    
   1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
   2                -1  1     18816  models.common.C3                        [64, 64, 1]                   
@@ -34,7 +41,13 @@ YOLOv5 :rocket: v5.0-44-g5afe783 torch 1.8.1+cu101 CPU
  23                -1  1   1182720  models.common.C3                        [512, 512, 1, False]          
  24      [17, 20, 23]  1    229245  Detect                                  [80, [[10, 13, 16, 30, 33, 23], [30, 61, 62, 45, 59, 119], [116, 90, 156, 198, 373, 326]], [128, 256, 512]]
 Model Summary: 283 layers, 7276605 parameters, 7276605 gradients, 17.1 GFLOPS
+```
 
+### Performance Evaluation on Google Colab
+
+#### With GPU Enabled
+
+```
  time (ms)     GFLOPS     params  module
      11.90       0.18       3520  models.common.Focus
       8.65       0.24      18560  models.common.Conv
@@ -67,38 +80,6 @@ Model Summary: 283 layers, 7276605 parameters, 7276605 gradients, 17.1 GFLOPS
 #### With GPU Disabled
 
 ```
-
-YOLOv5 🚀 v5.0-100-g4a8d238 torch 1.8.1+cu101 CPU
-
-
-                 from  n    params  module                                  arguments                     
-  0                -1  1      3520  models.common.Focus                     [3, 32, 3]                    
-  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
-  2                -1  1     18816  models.common.C3                        [64, 64, 1]                   
-  3                -1  1     73984  models.common.Conv                      [64, 128, 3, 2]               
-  4                -1  1    156928  models.common.C3                        [128, 128, 3]                 
-  5                -1  1    295424  models.common.Conv                      [128, 256, 3, 2]              
-  6                -1  1    625152  models.common.C3                        [256, 256, 3]                 
-  7                -1  1   1180672  models.common.Conv                      [256, 512, 3, 2]              
-  8                -1  1    656896  models.common.SPP                       [512, 512, [5, 9, 13]]        
-  9                -1  1   1182720  models.common.C3                        [512, 512, 1, False]          
- 10                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
- 11                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
- 12           [-1, 6]  1         0  models.common.Concat                    [1]                           
- 13                -1  1    361984  models.common.C3                        [512, 256, 1, False]          
- 14                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
- 15                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
- 16           [-1, 4]  1         0  models.common.Concat                    [1]                           
- 17                -1  1     90880  models.common.C3                        [256, 128, 1, False]          
- 18                -1  1    147712  models.common.Conv                      [128, 128, 3, 2]              
- 19          [-1, 14]  1         0  models.common.Concat                    [1]                           
- 20                -1  1    296448  models.common.C3                        [256, 256, 1, False]          
- 21                -1  1    590336  models.common.Conv                      [256, 256, 3, 2]              
- 22          [-1, 10]  1         0  models.common.Concat                    [1]                           
- 23                -1  1   1182720  models.common.C3                        [512, 512, 1, False]          
- 24      [17, 20, 23]  1    229245  Detect                                  [80, [[10, 13, 16, 30, 33, 23], [30, 61, 62, 45, 59, 119], [116, 90, 156, 198, 373, 326]], [128, 256, 512]]
-Model Summary: 283 layers, 7276605 parameters, 7276605 gradients, 17.1 GFLOPS
-
  time (ms)     GFLOPS     params  module
      13.14       0.18       3520  models.common.Focus
       8.78       0.24      18560  models.common.Conv
@@ -132,37 +113,6 @@ Model Summary: 283 layers, 7276605 parameters, 7276605 gradients, 17.1 GFLOPS
 
 
 ```
-YOLOv5 🚀 v5.0-100-g4a8d238 torch 1.7.0a0+e85d494 CPU
-
-
-                 from  n    params  module                                  arguments                     
-  0                -1  1      3520  models.common.Focus                     [3, 32, 3]                    
-  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
-  2                -1  1     18816  models.common.C3                        [64, 64, 1]                   
-  3                -1  1     73984  models.common.Conv                      [64, 128, 3, 2]               
-  4                -1  1    156928  models.common.C3                        [128, 128, 3]                 
-  5                -1  1    295424  models.common.Conv                      [128, 256, 3, 2]              
-  6                -1  1    625152  models.common.C3                        [256, 256, 3]                 
-  7                -1  1   1180672  models.common.Conv                      [256, 512, 3, 2]              
-  8                -1  1    656896  models.common.SPP                       [512, 512, [5, 9, 13]]        
-  9                -1  1   1182720  models.common.C3                        [512, 512, 1, False]          
- 10                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
- 11                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
- 12           [-1, 6]  1         0  models.common.Concat                    [1]                           
- 13                -1  1    361984  models.common.C3                        [512, 256, 1, False]          
- 14                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
- 15                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
- 16           [-1, 4]  1         0  models.common.Concat                    [1]                           
- 17                -1  1     90880  models.common.C3                        [256, 128, 1, False]          
- 18                -1  1    147712  models.common.Conv                      [128, 128, 3, 2]              
- 19          [-1, 14]  1         0  models.common.Concat                    [1]                           
- 20                -1  1    296448  models.common.C3                        [256, 256, 1, False]          
- 21                -1  1    590336  models.common.Conv                      [256, 256, 3, 2]              
- 22          [-1, 10]  1         0  models.common.Concat                    [1]                           
- 23                -1  1   1182720  models.common.C3                        [512, 512, 1, False]          
- 24      [17, 20, 23]  1    229245  Detect                                  [80, [[10, 13, 16, 30, 33, 23], [30, 61, 62, 45, 59, 119], [116, 90, 156, 198, 373, 326]], [128, 256, 512]]
-Model Summary: 283 layers, 7276605 parameters, 7276605 gradients
-
  time (ms)     GFLOPS     params  module
     180.91       0.00       3520  models.common.Focus
     153.11       0.00      18560  models.common.Conv
